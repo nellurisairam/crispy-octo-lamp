@@ -1,0 +1,16 @@
+{
+  "name": "automation-ft-playwright",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.38.0",
+    "typescript": "^5.0.0",
+    "@types/node": "^18.0.0",
+    "ts-node": "^10.0.0"
+  }
+}
