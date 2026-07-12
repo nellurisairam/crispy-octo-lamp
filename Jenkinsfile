@@ -1,45 +1,31 @@
 pipeline {
-  agent any
+  agent {
+    docker {
+      image 'node:20-bookworm'
+      args '-u root:root'
+    }
+  }
 
   environment {
     CI = 'true'
-    PLAYWRIGHT_BROWSERS_PATH = "${env.WORKSPACE}/.cache/ms-playwright"
   }
 
   stages {
     stage('Install dependencies') {
       steps {
-        script {
-          if (isUnix()) {
-            sh 'npm install'
-          } else {
-            bat 'npm install'
-          }
-        }
+        sh 'npm install'
       }
     }
 
     stage('Install Playwright browsers') {
       steps {
-        script {
-          if (isUnix()) {
-            sh 'npx playwright install --with-deps chromium'
-          } else {
-            bat 'npx playwright install chromium'
-          }
-        }
+        sh 'npx playwright install --with-deps chromium'
       }
     }
 
     stage('Run Playwright smoke tests') {
       steps {
-        script {
-          if (isUnix()) {
-            sh 'npm run test:smoke -- --reporter=line,html'
-          } else {
-            bat 'npm run test:smoke -- --reporter=line,html'
-          }
-        }
+        sh 'npm run test:smoke -- --reporter=line,html'
       }
     }
   }

@@ -82,9 +82,17 @@ npx playwright test --reporter=line
 
 ## Jenkins CI/CD
 
-A Jenkins pipeline is included in [Jenkinsfile](Jenkinsfile). Create a Pipeline job in Jenkins and point it to this repository to:
+A Docker-based Jenkins pipeline is included in [Jenkinsfile](Jenkinsfile), with container setup defined in [Dockerfile](Dockerfile). Create a Pipeline job in Jenkins and point it to this repository to:
 
+- build and run the job inside a Docker container
 - install Node.js dependencies
 - install the Playwright browser binaries
 - run the smoke suite
 - publish the Playwright HTML report and test artifacts
+
+### Jenkins job setup
+
+- Create a new Pipeline job
+- Set the repository URL to this project
+- Use the existing [Jenkinsfile](Jenkinsfile)
+- Ensure the Jenkins agent has Docker available
